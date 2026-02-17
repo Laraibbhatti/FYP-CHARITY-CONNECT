@@ -100,6 +100,30 @@ const getDashboardStats = async (req, res) => {
       date: story.createdAt.toISOString().split("T")[0],
     }));
 
+    /* ---------- REPORTS & FEEDBACK ---------- */
+    const totalReports = await Contact.countDocuments();
+    
+    const feedbacksData = await Contact.find().select("message").lean();
+    const positiveFeedbacks = feedbacksData.filter(fb => {
+      const msg = fb.message.toLowerCase();
+      const positiveKeywords = ["good", "excellent", "great", "amazing", "love", "perfect", "helpful", "awesome", "thank", "appreciate", "satisfied", "best"];
+      return positiveKeywords.some(keyword => msg.includes(keyword));
+    }).length;
+    
+    const negativeFeedbacks = feedbacksData.filter(fb => {
+      const msg = fb.message.toLowerCase();
+      const negativeKeywords = ["bad", "poor", "terrible", "awful", "hate", "worst", "problem", "issue", "complaint", "disappointed", "dissatisfied", "useless"];
+      return negativeKeywords.some(keyword => msg.includes(keyword));
+    }).length;
+    
+    const positiveFeedbackPercentage = feedbacksData.length > 0
+      ? Math.round((positiveFeedbacks / feedbacksData.length) * 100)
+      : 0;
+    
+    const negativeFeedbackPercentage = feedbacksData.length > 0
+      ? Math.round((negativeFeedbacks / feedbacksData.length) * 100)
+      : 0;
+
     /* ---------- RECENT ACTIVITIES ---------- */
     const recentDonations = await Donation.find({ status: "completed" })
       .populate("donor", "firstName lastName")
@@ -126,6 +150,9 @@ const getDashboardStats = async (req, res) => {
       userDistribution,
       verificationQueue: formattedQueue,
       recentActivities,
+      totalReports,
+      positiveFeedbackPercentage,
+      negativeFeedbackPercentage,
     });
   } catch (error) {
     console.error("Dashboard Error:", error);

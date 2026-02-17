@@ -10,41 +10,138 @@ import {
   List,
   ListItem,
   ListItemText,
+  Chip,
 } from "@mui/material";
 import SendIcon from "@mui/icons-material/Send";
+import LanguageIcon from "@mui/icons-material/Language";
 
 // ✅ Import chatbot service
 import { askChatbot } from "../../services/chatbot";
+
+// Helper function to render markdown text with proper formatting
+const renderMarkdownText = (text) => {
+  // Split by newlines and process each line
+  return text.split('\n').map((line, lineIdx) => {
+    // Check if line starts with a number followed by period (numbered list)
+    const numberedListRegex = /^(\d+)\.\s*(.+)$/;
+    const match = line.match(numberedListRegex);
+
+    if (match) {
+      const [, number, content] = match;
+      return (
+        <Box key={lineIdx} sx={{ mb: 1, ml: 2 }}>
+          <Typography variant="body2" sx={{ display: 'inline' }}>
+            <strong>{number}.</strong> {renderInlineMarkdown(content)}
+          </Typography>
+        </Box>
+      );
+    }
+
+    // For other lines, render inline markdown
+    return (
+      <Typography key={lineIdx} variant="body2" sx={{ mb: 1, whiteSpace: 'pre-wrap' }}>
+        {renderInlineMarkdown(line)}
+      </Typography>
+    );
+  });
+};
+
+// Helper function to render inline markdown (bold, italic, etc.)
+const renderInlineMarkdown = (text) => {
+  const parts = [];
+  let lastIdx = 0;
+  const boldRegex = /\*\*(.+?)\*\*/g;
+  let match;
+
+  while ((match = boldRegex.exec(text)) !== null) {
+    // Push text before match
+    if (match.index > lastIdx) {
+      parts.push(text.substring(lastIdx, match.index));
+    }
+    // Push bold text
+    parts.push(<strong key={`bold-${match.index}`}>{match[1]}</strong>);
+    lastIdx = match.index + match[0].length;
+  }
+
+  // Push remaining text
+  if (lastIdx < text.length) {
+    parts.push(text.substring(lastIdx));
+  }
+
+  return parts.length > 0 ? parts : text;
+};
 
 const ChatbotPage = () => {
   const [messages, setMessages] = useState([
     {
       sender: "bot",
-      text: "Hello! I'm the Charity Connect AI assistant. How can I help you today?",
+      text: "Hello! I'm the Charity Connect AI assistant. Ask me anything in English, Urdu, Arabic, or any language...\n\nہیلو! میں Charity Connect کے AI اسسٹنٹ ہوں۔ مجھ سے کوئی بھی سوال کریں اردو میں۔",
     },
   ]);
   const [input, setInput] = useState("");
+  const [detectedLanguage, setDetectedLanguage] = useState(null);
   const chatContainerRef = useRef(null);
 
-  // ✅ UPDATED HANDLE SEND (BACKEND CONNECTED)
+  // Detect language from input
+  const detectLanguageFromInput = (text) => {
+    if (!text) return null;
+    
+    // Urdu script detection
+    const urduScriptRegex = /[\u0600-\u06FF]/g;
+    if (urduScriptRegex.test(text)) {
+      return 'urdu-script';
+    }
+
+    // Roman Urdu keywords
+    const romanUrduKeywords = ['aur', 'kya', 'kahan', 'kis', 'haan', 'nahi', 'mera', 'tera', 'hota', 'chahta', 'woh', 'yeh'];
+    const lowerText = text.toLowerCase();
+    const romanUrduCount = romanUrduKeywords.filter(keyword => lowerText.includes(keyword)).length;
+    if (romanUrduCount >= 1) {
+      return 'urdu-roman';
+    }
+
+    return 'english';
+  };
+
+  // Get language label
+  const getLanguageLabel = (lang) => {
+    const labels = {
+      'english': '🇬🇧 English',
+      'urdu-script': '🇵🇰 اردو',
+      'urdu-roman': '🇵🇰 Roman Urdu',
+      'arabic': '🇸🇦 العربية',
+    };
+    return labels[lang] || 'Unknown';
+  };
+
+  // ✅ UPDATED HANDLE SEND (LANGUAGE DETECTION)
   const handleSend = async () => {
     if (!input.trim()) return;
 
     const userMessage = input;
+    const detectedLang = detectLanguageFromInput(userMessage);
+    setDetectedLanguage(detectedLang);
 
     // Show user message
     setMessages((prev) => [...prev, { sender: "user", text: userMessage }]);
     setInput("");
 
-    // Typing indicator
-    setMessages((prev) => [...prev, { sender: "bot", text: "Typing..." }]);
+    // Typing indicator with language
+    setMessages((prev) => [
+      ...prev,
+      { 
+        sender: "bot", 
+        text: `Typing...\n(Detected: ${getLanguageLabel(detectedLang)})`,
+        isTyping: true 
+      }
+    ]);
 
     try {
       const res = await askChatbot(userMessage, "donor");
 
       setMessages((prev) => [
         ...prev.slice(0, -1),
-        { sender: "bot", text: res.data.message },
+        { sender: "bot", text: res.data.message, isTyping: false },
       ]);
     } catch (err) {
       console.error("Chatbot error:", err);
@@ -54,6 +151,7 @@ const ChatbotPage = () => {
         {
           sender: "bot",
           text: "Something went wrong. Please try again.",
+          isTyping: false
         },
       ]);
     }
@@ -152,15 +250,26 @@ const ChatbotPage = () => {
         {/* CHAT PANEL */}
         <Box sx={{ flex: 1, p: 1.8, display: "flex", flexDirection: "column" }}>
           {/* Header */}
-          <Box sx={{ display: "flex", alignItems: "center", mb: 2 }}>
-            <img
-              src="/assets/chatbot.png"
-              alt="Chatbot Logo"
-              style={{ width: "40px", height: "40px", marginRight: "10px" }}
-            />
-            <Typography variant="h6">
-              CharityConnect AI Assistant
-            </Typography>
+          <Box sx={{ display: "flex", alignItems: "center", mb: 2, justifyContent: "space-between" }}>
+            <Box sx={{ display: "flex", alignItems: "center" }}>
+              <img
+                src="/assets/chatbot.png"
+                alt="Chatbot Logo"
+                style={{ width: "40px", height: "40px", marginRight: "10px" }}
+              />
+              <Typography variant="h6">
+                CharityConnect AI Assistant
+              </Typography>
+            </Box>
+            {detectedLanguage && (
+              <Chip
+                icon={<LanguageIcon />}
+                label={getLanguageLabel(detectedLanguage)}
+                size="small"
+                color="primary"
+                variant="outlined"
+              />
+            )}
           </Box>
 
           {/* Messages */}
@@ -187,12 +296,13 @@ const ChatbotPage = () => {
                 <Paper
                   sx={{
                     p: 1.5,
-                    bgcolor: msg.sender === "user" ? "#4caf50" : "#e0e0e0",
+                    bgcolor: msg.sender === "user" ? "#4caf50" : msg.isTyping ? "#fff3e0" : "#e0e0e0",
                     color: msg.sender === "user" ? "#fff" : "#000",
                     maxWidth: "70%",
+                    fontStyle: msg.isTyping ? "italic" : "normal",
                   }}
                 >
-                  {msg.text}
+                  {msg.sender === "bot" && !msg.isTyping ? renderMarkdownText(msg.text) : msg.text}
                 </Paper>
               </Box>
             ))}
@@ -202,7 +312,7 @@ const ChatbotPage = () => {
           <Box sx={{ display: "flex" }}>
             <TextField
               fullWidth
-              placeholder="Type your message here ..."
+              placeholder="Type your message here (English, Urdu, Arabic...) ..."
               variant="outlined"
               size="small"
               value={input}

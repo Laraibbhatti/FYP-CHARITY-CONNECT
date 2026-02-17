@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import {Box,Grid,Typography,Stack,TextField,Button,Paper,Link,} from "@mui/material";
+import PhoneField from "../../components/PhoneField";
 import api from "../../utils/api";
 
 const ContactUs = () => {
@@ -30,7 +31,7 @@ const ContactUs = () => {
 
     if (!formData.phone.trim()) {
       newErrors.phone = "Phone number is required";
-    } else if (!/^\d{10,13}$/.test(formData.phone)) {
+    } else if (formData.phone.replace(/\D/g, "").length < 7) {
       newErrors.phone = "Enter a valid phone number";
     }
 
@@ -168,16 +169,13 @@ const ContactUs = () => {
                   error={!!errors.name}
                   helperText={errors.name}
                 />
-                <TextField
-                  fullWidth
-                  label="Phone No"
+                <PhoneField
                   name="phone"
+                  label="Phone No"
                   value={formData.phone}
-                  onChange={handleChange}
-                  variant="outlined"
-                  size="small"
-                  error={!!errors.phone}
-                  helperText={errors.phone}
+                  onChange={(phone) => setFormData((prev) => ({ ...prev, phone }))}
+                  errors={errors.phone}
+                  required
                 />
               </Box>
 

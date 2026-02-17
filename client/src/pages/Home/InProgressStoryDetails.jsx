@@ -124,22 +124,6 @@ const InProgressStoryDetails = () => {
             </Typography>
           )}
         </Box>
-
-        {/* Image */}
-        {story?.img && (
-          <Box
-            component="img"
-            src={`/assets/${story.img}`}
-            alt={story.title}
-            sx={{
-              width: { xs: "100%", md: 500 },
-              height: 300,
-              objectFit: "cover",
-              borderRadius: 2,
-              flexShrink: 0,
-            }}
-          />
-        )}
       </Box>
 
       {/* Donate Button */}

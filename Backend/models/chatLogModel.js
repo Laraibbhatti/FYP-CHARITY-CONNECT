@@ -17,6 +17,11 @@ const chatLogSchema = new mongoose.Schema(
     },
     modelUsed: {
       type: String
+    },
+    detectedLanguage: {
+      type: String,
+      enum: ['english', 'urdu-script', 'urdu-roman', 'arabic', 'other'],
+      default: 'english'
     }
   },
   { timestamps: true }

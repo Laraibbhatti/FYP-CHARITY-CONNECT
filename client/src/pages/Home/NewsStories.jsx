@@ -12,7 +12,6 @@ import { Link } from "react-router-dom";
 import { Button } from "@mui/material";
 
 const NewsStories = () => {
-  const [stories, setStories] = useState([]);
   const [inprogress, setInprogress] = useState([]);
   const [completed, setCompleted] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -261,19 +260,6 @@ const NewsStories = () => {
                   position: "relative",
                 }}
               >
-                <Box
-                  component="img"
-                  src={`/assets/${story.img}`}
-                  alt={story.title}
-                  sx={{
-                    width: 100,
-                    height: 100,
-                    objectFit: "cover",
-                    borderRadius: 1,
-                    mr: 2,
-                    flexShrink: 0,
-                  }}
-                />
                 <Box sx={{ overflow: "hidden", flex: 1 }}>
                   <Typography
                     fontWeight="bold"

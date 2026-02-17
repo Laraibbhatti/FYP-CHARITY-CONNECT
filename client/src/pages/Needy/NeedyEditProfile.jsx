@@ -10,6 +10,7 @@ import {
   IconButton,
 } from "@mui/material";
 import PhotoCamera from "@mui/icons-material/PhotoCamera";
+import PhoneField from "../../components/PhoneField";
 import { getMe, updateMyProfile } from "../../services/auth";
 
 const genders = [
@@ -133,12 +134,12 @@ const NeedyEditProfile = () => {
               </Grid>
 
               <Grid item xs={12} sm={6}>
-                <TextField
+                <PhoneField
                   label="Contact Number"
                   name="contact"
-                  fullWidth
                   value={profile.contact}
-                  onChange={handleChange}
+                  onChange={(contact) => setProfile({ ...profile, contact })}
+                  errors={null}
                 />
               </Grid>
 

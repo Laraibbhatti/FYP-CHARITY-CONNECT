@@ -32,9 +32,9 @@ export default function ReportsFeedbacks() {
         if (!mounted) return;
         const data = statsRes.data || {};
         setKpis([
-          { title: 'Total Reports', value: data.totalApprovedStories ?? 0 },
-          { title: 'Positive Feedback', value: `${Math.round(((data.totalApprovedStories || 0) / Math.max(1, data.totalUsers || 1)) * 100)}%` },
-          { title: 'Negative Feedback', value: 'N/A' },
+          { title: 'Total Reports', value: data.totalReports ?? 0 },
+          { title: 'Positive Feedback', value: `${data.positiveFeedbackPercentage ?? 0}%` },
+          { title: 'Negative Feedback', value: `${data.negativeFeedbackPercentage ?? 0}%` },
         ]);
 
         setChartData(Array.isArray(data.monthlyDonations) ? data.monthlyDonations : []);
@@ -81,7 +81,7 @@ export default function ReportsFeedbacks() {
       {/* Reports Chart */}
       <Paper sx={{ p: 3, mb: 3 }}>
         <Typography variant="h6" sx={{ mb: 2, fontWeight: 600 }}>
-          Monthly Reports Overview
+          Monthly Donations Overview
         </Typography>
         <ResponsiveContainer width="100%" height={250}>
           <BarChart data={chartData}>

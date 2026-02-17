@@ -89,10 +89,8 @@ const StoryDetail = () => {
               </Typography>
             ));
           })()}
-        </Box>    
-    
+        </Box>     
       </Box>
-
     </Box>
   );
 };
