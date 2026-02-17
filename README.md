@@ -1,70 +1,103 @@
-# Getting Started with Create React App
+# Charity Connect
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+**Charity Connect** is a full-stack web application that connects donors with individuals in need. It provides a secure, transparent, and user-friendly platform for making donations, managing charity requests, and tracking transactions using blockchain technology.
 
-## Available Scripts
+---
 
-In the project directory, you can run:
+## 🧩 Features
 
-### `npm start`
+### Admin
+- Manage users (Donors & Needy)
+- Approve and manage charity stories
+- Monitor donations and generate reports
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+### Donor
+- Browse verified charity stories
+- Make secure donations via Stripe/PayPal
+- Track donation history
+- Chat with AI-powered support chatbot
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+### Needy
+- Submit stories for assistance
+- Track funding progress
+- Receive updates on donation status
 
-### `npm test`
+### Blockchain
+- Immutable record of donation transactions
+- Transparent and secure donation tracking
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+---
 
-### `npm run build`
+## 🛠️ Tech Stack
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+- **Frontend:** React.js  
+- **Backend:** Node.js, Express.js  
+- **Database:** MongoDB  
+- **Blockchain:** Solidity, Hardhat  
+- **Authentication:** JWT, Passport.js  
+- **Payments:** Stripe / PayPal  
+- **Tools:** Git, GitHub  
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+---
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+## 🚀 Getting Started
 
-### `npm run eject`
+### Prerequisites
+- Node.js & npm installed
+- MongoDB running locally or on the cloud
+- Optional: Hardhat for blockchain deployment
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+### Installation
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+1. Clone the repository:
+```bash
+git clone https://github.com/YOUR_USERNAME/FYP-CHARITY-CONNECT.git
+cd FYP-CHARITY-CONNECT
+Install backend dependencies:
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+cd Backend
+npm install
+Install frontend dependencies:
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+cd ../client
+npm install
+Configure environment variables (.env) for backend, frontend, and blockchain.
 
-## Learn More
+Start the backend server:
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+cd ../Backend
+npm start
+Start the frontend app:
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+cd ../client
+npm start
+Open http://localhost:3000 in your browser to see the app.
 
-### Code Splitting
+📁 Project Structure
+FYP-CHARITY-CONNECT/
+├── Backend/         # Server code, API routes, controllers, models
+├── client/          # React frontend
+├── Blockchain/      # Smart contracts & deployment scripts
+├── .gitignore
+├── README.md
+└── package.json
+📜 FYP Submission Notes
+This project was developed as a Final Year Project (FYP) to demonstrate practical implementation of:
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
+Full-stack web development (MERN)
 
-### Analyzing the Bundle Size
+Secure authentication and role-based access
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
+Blockchain integration for transparent transactions
 
-### Making a Progressive Web App
+Real-world problem solving in charity systems
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
+💡 Future Enhancements
+Mobile app integration
 
-### Advanced Configuration
+Multi-language support
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
+Advanced AI-driven recommendations for donors
 
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+🔗 Live Demo
+https://github.com/Laraibbhatti/FYP-CHARITY-CONNECT.git
