@@ -101,3 +101,8 @@ Advanced AI-driven recommendations for donors
 
 🔗 Live Demo
 https://github.com/Laraibbhatti/FYP-CHARITY-CONNECT.git
+
+© 2026 Laraib. All rights reserved. 
+This repository is part of my Final Year Project (FYP). 
+Viewing is allowed for verification purposes only. 
+Forking, copying, or redistributing without permission is prohibited.
